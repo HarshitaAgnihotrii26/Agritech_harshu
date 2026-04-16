@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ location.location_name }} - Crop Advisory System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-2"><i class="fas fa-map-marker-alt"></i> {{ location.location_name }}</h1>
+    <p class="text-muted mb-4">{{ location.district }}, {{ location.state }} | Coordinates: {{ location.latitude }}, {{ location.longitude }}</p>
+
+    <div class="row mb-4">
+        <!-- Location Info -->
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Location Information</h5>
+                </div>
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-sm-5">Name:</dt>
+                        <dd class="col-sm-7">{{ location.location_name }}</dd>
+
+                        <dt class="col-sm-5">District:</dt>
+                        <dd class="col-sm-7">{{ location.district|default:"-" }}</dd>
+
+                        <dt class="col-sm-5">State:</dt>
+                        <dd class="col-sm-7">{{ location.state|default:"-" }}</dd>
+
+                        <dt class="col-sm-5">Latitude:</dt>
+                        <dd class="col-sm-7">{{ location.latitude|floatformat:4 }}</dd>
+
+                        <dt class="col-sm-5">Longitude:</dt>
+                        <dd class="col-sm-7">{{ location.longitude|floatformat:4 }}</dd>
+                    </dl>
+                    <a href="{% url 'weather-add' location.pk %}" class="btn btn-primary btn-sm">
+                        <i class="fas fa-plus"></i> Record Weather
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Weather -->
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Latest Weather Data</h5>
+                </div>
+                <div class="card-body">
+                    {% if weather_data %}
+                        {% with latest=weather_data.0 %}
+                        <dl class="row">
+                            <dt class="col-sm-5">Temperature:</dt>
+                            <dd class="col-sm-7">{{ latest.temperature }}°C</dd>
+
+                            <dt class="col-sm-5">Humidity:</dt>
+                            <dd class="col-sm-7">{{ latest.humidity }}%</dd>
+
+                            <dt class="col-sm-5">Rainfall:</dt>
+                            <dd class="col-sm-7">{{ latest.rainfall }} mm</dd>
+
+                            <dt class="col-sm-5">Wind Speed:</dt>
+                            <dd class="col-sm-7">{{ latest.wind_speed }} km/h</dd>
+
+                            <dt class="col-sm-5">Soil pH:</dt>
+                            <dd class="col-sm-7">{{ latest.soil_ph }}</dd>
+
+                            <dt class="col-sm-5">Last Updated:</dt>
+                            <dd class="col-sm-7">{{ latest.recorded_at|date:"M d, Y H:i" }}</dd>
+                        </dl>
+                        {% endwith %}
+                    {% else %}
+                        <p class="text-muted">No weather data recorded yet</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Farming Plans -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5><i class="fas fa-tractor"></i> Farming Plans ({{ plans.count }})</h5>
+        </div>
+        <div class="card-body">
+            {% if plans %}
+            <div class="table-responsive">
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Crop</th>
+                            <th>Area (ha)</th>
+                            <th>Planting Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for plan in plans %}
+                        <tr>
+                            <td>{{ plan.crop.get_name_display }}</td>
+                            <td>{{ plan.area_in_hectares }}</td>
+                            <td>{{ plan.planting_date|date:"M d, Y" }}</td>
+                            <td>
+                                <span class="badge bg-info">{{ plan.get_status_display }}</span>
+                            </td>
+                            <td>
+                                <a href="{% url 'farming-plan-detail' plan.pk %}" class="btn btn-sm btn-primary">View</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p class="text-muted">No farming plans for this location yet</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Recent Advisories -->
+    <div class="card">
+        <div class="card-header">
+            <h5><i class="fas fa-lightbulb"></i> Recent Advisories</h5>
+        </div>
+        <div class="card-body">
+            {% if recent_advisories %}
+            {% for advisory in recent_advisories %}
+            <div class="mb-2 p-2 bg-light">
+                <h6 class="mb-1">{{ advisory.title }}
+                    <span class="badge badge-{{ advisory.priority }}">{{ advisory.get_priority_display }}</span>
+                </h6>
+                <small>{{ advisory.description|truncatewords:15 }}</small>
+            </div>
+            {% endfor %}
+            {% else %}
+            <p class="text-muted">No advisories yet</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

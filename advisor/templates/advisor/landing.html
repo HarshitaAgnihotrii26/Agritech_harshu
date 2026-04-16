@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "AI-Based Crop Advisory System" %}{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Hero Section -->
+    <div class="row mb-5">
+        <div class="col-12 text-center">
+            <h1 class="display-4 mb-3">🌾 {% trans "AI-Based Crop Advisory & Yield Prediction System" %}</h1>
+            <p class="lead mb-4">{% trans "Intelligent farming solutions powered by machine learning" %}</p>
+            <a href="{% url 'dashboard' %}" class="btn btn-primary btn-lg me-3">
+                <i class="fas fa-tachometer-alt"></i> {% trans "Go to Dashboard" %}
+            </a>
+            <a href="{% url 'crop-list' %}" class="btn btn-outline-primary btn-lg">
+                <i class="fas fa-leaf"></i> {% trans "Explore Crops" %}
+            </a>
+        </div>
+    </div>
+
+    <!-- How It Works Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h2 class="text-center mb-4">{% trans "How It Works" %}</h2>
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">{% trans "Your app analyzes:" %}</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-flask text-success me-2"></i> {% trans "Soil nutrients (NPK levels, pH)" %}</li>
+                        <li><i class="fas fa-cloud-sun text-info me-2"></i> {% trans "Weather conditions" %}</li>
+                        <li><i class="fas fa-thermometer-half text-warning me-2"></i> {% trans "Temperature & rainfall patterns" %}</li>
+                        <li><i class="fas fa-chart-line text-primary me-2"></i> {% trans "Historical yield data" %}</li>
+                    </ul>
+
+                    <h5 class="card-title mt-4">📌 {% trans "Then it suggests:" %}</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-seedling text-success me-2"></i> {% trans "The most suitable crop for that land" %}</li>
+                        <li><i class="fas fa-calendar-alt text-info me-2"></i> {% trans "Season-wise recommendations" %}</li>
+                        <li><i class="fas fa-exclamation-triangle text-warning me-2"></i> {% trans "Risk level of crop failure" %}</li>
+                    </ul>
+
+                    <h5 class="card-title mt-4">👉 {% trans "This helps farmers choose the most profitable and suitable crop. The system gives:" %}</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-tint text-primary me-2"></i> {% trans "When to irrigate" %}</li>
+                        <li><i class="fas fa-water text-info me-2"></i> {% trans "How much water to use" %}</li>
+                        <li><i class="fas fa-flask text-success me-2"></i> {% trans "Type & quantity of fertilizer" %}</li>
+                        <li><i class="fas fa-hand-holding-heart text-warning me-2"></i> {% trans "Seasonal crop care guidance" %}</li>
+                    </ul>
+
+                    <h5 class="card-title mt-4">👉 {% trans "Reduces water wastage and input cost." %}</h5>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Advanced Features -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h2 class="text-center mb-4">{% trans "Advanced Features" %}</h2>
+            
+            <!-- Weather Alerts -->
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <h5><i class="fas fa-cloud-rain text-primary"></i> {% trans "Weather Alert System" %}</h5>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">{% trans "The app can:" %}</p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-bell text-info me-2"></i> {% trans "Send rainfall alerts" %}</li>
+                                <li><i class="fas fa-sun text-warning me-2"></i> {% trans "Extreme heat warnings" %}</li>
+                                <li><i class="fas fa-wind text-danger me-2"></i> {% trans "Storm/cyclone notifications" %}</li>
+                                <li><i class="fas fa-calendar-alt text-success me-2"></i> {% trans "Seasonal forecast updates" %}</li>
+                            </ul>
+                            <p class="card-text"><strong>👉 {% trans "Helps farmers take preventive actions." %}</strong></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Data Dashboard -->
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <h5><i class="fas fa-chart-line text-success"></i> {% trans "Data-Driven Decision Dashboard" %}</h5>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">{% trans "The app provides:" %}</p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-chart-bar text-primary me-2"></i> {% trans "Visual graphs & charts" %}</li>
+                                <li><i class="fas fa-history text-info me-2"></i> {% trans "Historical performance tracking" %}</li>
+                                <li><i class="fas fa-dollar-sign text-success me-2"></i> {% trans "Profitability analysis" %}</li>
+                                <li><i class="fas fa-balance-scale text-warning me-2"></i> {% trans "Comparative crop performance" %}</li>
+                            </ul>
+                            <p class="card-text"><strong>👉 {% trans "Makes farming data-driven instead of guesswork-based." %}</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Grid -->
+    <div class="row mb-5">
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-brain fa-3x text-primary mb-3"></i>
+                    <h5 class="card-title">{% trans "AI-Powered Analysis" %}</h5>
+                    <p class="card-text">{% trans "Machine learning algorithms analyze soil, weather, and historical data to provide accurate recommendations." %}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-chart-line fa-3x text-success mb-3"></i>
+                    <h5 class="card-title">{% trans "Yield Prediction" %}</h5>
+                    <p class="card-text">{% trans "Predict crop yields based on environmental factors and farming practices." %}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-shield-alt fa-3x text-warning mb-3"></i>
+                    <h5 class="card-title">{% trans "Disease Detection" %}</h5>
+                    <p class="card-text">{% trans "Early warning system for crop diseases and pest management." %}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="row">
+        <div class="col-md-3 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h3 class="text-primary">{{ total_crops|default:12 }}</h3>
+                    <p class="mb-0">{% trans "Supported Crops" %}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h3 class="text-success">{{ total_plans|default:0 }}</h3>
+                    <p class="mb-0">{% trans "Active Plans" %}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h3 class="text-info">{{ total_locations|default:0 }}</h3>
+                    <p class="mb-0">{% trans "Locations" %}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h3 class="text-warning">{{ critical_advisories|default:0 }}</h3>
+                    <p class="mb-0">{% trans "Advisories" %}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{{ crop.get_name_display }} - {% trans "Crop Advisory System" %}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4"><i class="fas fa-leaf"></i> {{ crop.get_name_display }}</h1>
+
+    <div class="row mb-4">
+        <!-- Requirements -->
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5>{% trans "Growing Requirements" %}</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-sm">
+                        <tr>
+                            <td><strong>{% trans "Temperature:" %}</strong></td>
+                            <td>{{ crop.ideal_temp_min }}°C - {{ crop.ideal_temp_max }}°C</td>
+                        </tr>
+                        <tr>
+                            <td><strong>{% trans "Humidity:" %}</strong></td>
+                            <td>{{ crop.ideal_humidity_min }}% - {{ crop.ideal_humidity_max }}%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>{% trans "Rainfall:" %}</strong></td>
+                            <td>{{ crop.min_rainfall }} - {{ crop.max_rainfall }} mm</td>
+                        </tr>
+                        <tr>
+                            <td><strong>{% trans "Growing Period:" %}</strong></td>
+                            <td>{{ crop.growing_period }} {% trans "days" %}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>{% trans "Soil pH:" %}</strong></td>
+                            <td>{{ crop.soil_ph_min }} - {{ crop.soil_ph_max }}</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nutrient Requirements -->
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5>{% trans "Nutrient Requirements (kg/ha)" %}</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-sm">
+                        <tr class="table-active">
+                            <td><strong>{% trans "Nitrogen (N):" %}</strong></td>
+                            <td class="text-end"><strong>{{ crop.nitrogen_requirement|floatformat:0 }} kg</strong></td>
+                        </tr>
+                        <tr class="table-active">
+                            <td><strong>{% trans "Phosphorus (P):" %}</strong></td>
+                            <td class="text-end"><strong>{{ crop.phosphorus_requirement|floatformat:0 }} kg</strong></td>
+                        </tr>
+                        <tr class="table-active">
+                            <td><strong>{% trans "Potassium (K):" %}</strong></td>
+                            <td class="text-end"><strong>{{ crop.potassium_requirement|floatformat:0 }} kg</strong></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Description -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5>{% blocktrans with crop_name=crop.get_name_display %}About {{ crop_name }}{% endblocktrans %}</h5>
+        </div>
+        <div class="card-body">
+            <p>{{ crop.description }}</p>
+        </div>
+    </div>
+
+    <!-- Statistics -->
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card stat-card">
+                <div class="stat-number">{{ plans }}</div>
+                <div class="stat-label">{% trans "Active Plans" %}</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card stat-card">
+                <div class="stat-number">
+                    {% if avg_yield %}
+                        {{ avg_yield|floatformat:1 }}
+                    {% else %}
+                        N/A
+                    {% endif %}
+                </div>
+                <div class="stat-label">{% trans "Avg Yield (q/ha)" %}</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <a href="{% url 'farming-plan-create' %}?crop={{ crop.id }}" class="btn btn-primary btn-block h-100">
+                <i class="fas fa-plus"></i> {% trans "Start Growing" %}
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}Diseases & Pests - Crop Advisory System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4"><i class="fas fa-virus"></i> Active Diseases & Pests</h1>
+
+    {% for disease in diseases %}
+    <div class="card mb-3 border-left" style="border-left: 4px solid 
+        {% if disease.severity == 'critical' %}#dc3545
+        {% elif disease.severity == 'high' %}#ff9800
+        {% elif disease.severity == 'medium' %}#ffc107
+        {% else %}#28a745
+        {% endif %}">
+        <div class="card-header">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h5 class="mb-0">{{ disease.disease_name }}</h5>
+                    <small class="text-muted">{{ disease.farming_plan.crop.get_name_display }} - {{ disease.farming_plan.location }}</small>
+                </div>
+                <div class="col-md-4 text-end">
+                    <span class="badge" style="background-color: 
+                        {% if disease.severity == 'critical' %}#dc3545
+                        {% elif disease.severity == 'high' %}#ff9800
+                        {% elif disease.severity == 'medium' %}#ffc107
+                        {% else %}#28a745
+                        {% endif %}">
+                        {{ disease.get_severity_display }}
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <h6><i class="fas fa-stethoscope"></i> Treatment</h6>
+                    <p>{{ disease.treatment }}</p>
+                </div>
+                <div class="col-md-6">
+                    <h6><i class="fas fa-shield-alt"></i> Prevention</h6>
+                    <p>{{ disease.prevention }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer text-muted">
+            <small>Detected: {{ disease.detected_date|date:"M d, Y H:i" }}</small>
+        </div>
+    </div>
+    {% empty %}
+    <div class="alert alert-success">
+        <i class="fas fa-check-circle"></i> <strong>Great news!</strong> No active diseases detected at the moment.
+    </div>
+    {% endfor %}
+
+    <!-- Pagination -->
+    {% if is_paginated %}
+    <nav aria-label="Page navigation" class="mt-4">
+        <ul class="pagination justify-content-center">
+            {% if page_obj.has_previous %}
+            <li class="page-item"><a class="page-link" href="?page=1">First</a></li>
+            <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a></li>
+            {% endif %}
+            <li class="page-item active"><span class="page-link">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span></li>
+            {% if page_obj.has_next %}
+            <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a></li>
+            <li class="page-item"><a class="page-link" href="?page={{ page_obj.paginator.num_pages }}">Last</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+</div>
+{% endblock %}

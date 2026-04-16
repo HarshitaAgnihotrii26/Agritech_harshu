@@ -1,0 +1,603 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-02-25 18:58+0530\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: .\advisor\templates\advisor\advisory_list.html:4
+#, fuzzy
+#| msgid "Crop Advisory System"
+msgid "Advisories - Crop Advisory System"
+msgstr "फसलें - फसल सलाहकार प्रणाली"
+
+#: .\advisor\templates\advisor\advisory_list.html:8
+#, fuzzy
+#| msgid "Advisories"
+msgid "Crop Advisories"
+msgstr "सलाह"
+
+#: .\advisor\templates\advisor\advisory_list.html:15
+msgid "Filter by Type:"
+msgstr ""
+
+#: .\advisor\templates\advisor\advisory_list.html:16
+#: .\advisor\templates\advisor\advisory_list.html:23
+msgid "All"
+msgstr ""
+
+#: .\advisor\templates\advisor\advisory_list.html:17
+#: .\advisor\templates\advisor\farming_plan_detail.html:44
+msgid "Irrigation"
+msgstr ""
+
+#: .\advisor\templates\advisor\advisory_list.html:18
+msgid "Fertilizer"
+msgstr ""
+
+#: .\advisor\templates\advisor\advisory_list.html:19
+msgid "Disease"
+msgstr ""
+
+#: .\advisor\templates\advisor\advisory_list.html:22
+msgid "Filter by Priority:"
+msgstr ""
+
+#: .\advisor\templates\advisor\advisory_list.html:24
+msgid "Urgent"
+msgstr ""
+
+#: .\advisor\templates\advisor\advisory_list.html:25
+msgid "High"
+msgstr ""
+
+#: .\advisor\templates\advisor\advisory_list.html:26
+msgid "Medium"
+msgstr ""
+
+#: .\advisor\templates\advisor\crop_detail.html:4
+#: .\advisor\templates\advisor\farming_plan_list.html:3
+#: .\advisor\templates\base.html:211
+msgid "Crop Advisory System"
+msgstr "फसल सलाहकार प्रणाली"
+
+#: .\advisor\templates\advisor\crop_detail.html:15
+msgid "Growing Requirements"
+msgstr "वृद्धि आवश्यकताएं"
+
+#: .\advisor\templates\advisor\crop_detail.html:20
+msgid "Temperature:"
+msgstr "तापमान:"
+
+#: .\advisor\templates\advisor\crop_detail.html:24
+#: .\advisor\templates\advisor\crop_list.html:22
+msgid "Humidity:"
+msgstr "नमी:"
+
+#: .\advisor\templates\advisor\crop_detail.html:28
+#: .\advisor\templates\advisor\crop_list.html:25
+msgid "Rainfall:"
+msgstr "वर्षा:"
+
+#: .\advisor\templates\advisor\crop_detail.html:32
+#: .\advisor\templates\advisor\crop_list.html:28
+msgid "Growing Period:"
+msgstr "वृद्धि अवधि:"
+
+#: .\advisor\templates\advisor\crop_detail.html:33
+#: .\advisor\templates\advisor\crop_list.html:29
+msgid "days"
+msgstr "दिन"
+
+#: .\advisor\templates\advisor\crop_detail.html:36
+#: .\advisor\templates\advisor\crop_list.html:31
+msgid "Soil pH:"
+msgstr "मिट्टी pH:"
+
+#: .\advisor\templates\advisor\crop_detail.html:48
+msgid "Nutrient Requirements (kg/ha)"
+msgstr "पोषक तत्व आवश्यकताएं (किग्रा/हेक्टेयर)"
+
+#: .\advisor\templates\advisor\crop_detail.html:53
+msgid "Nitrogen (N):"
+msgstr "नाइट्रोजन (N):"
+
+#: .\advisor\templates\advisor\crop_detail.html:57
+msgid "Phosphorus (P):"
+msgstr "फास्फोरस (P):"
+
+#: .\advisor\templates\advisor\crop_detail.html:61
+msgid "Potassium (K):"
+msgstr "पोटेशियम (K):"
+
+#: .\advisor\templates\advisor\crop_detail.html:73
+msgid "About"
+msgstr "के बारे में"
+
+#: .\advisor\templates\advisor\crop_detail.html:85
+#: .\advisor\templates\advisor\dashboard.html:21
+#: .\advisor\templates\advisor\landing.html:149
+msgid "Active Plans"
+msgstr "सक्रिय योजनाएं"
+
+#: .\advisor\templates\advisor\crop_detail.html:97
+msgid "Avg Yield (q/ha)"
+msgstr "औसत उपज (क्विंटल/हेक्टेयर)"
+
+#: .\advisor\templates\advisor\crop_detail.html:102
+#, fuzzy
+#| msgid "Start Farming Plan"
+msgid "Start Growing"
+msgstr "खेती योजना शुरू करें"
+
+#: .\advisor\templates\advisor\crop_list.html:4
+#, fuzzy
+#| msgid "Crop Advisory System"
+msgid "Crops - Crop Advisory System"
+msgstr "फसलें - फसल सलाहकार प्रणाली"
+
+#: .\advisor\templates\advisor\crop_list.html:8
+msgid "Crops"
+msgstr "फसलें"
+
+#: .\advisor\templates\advisor\crop_list.html:19
+msgid "Temp Range:"
+msgstr "तापमान सीमा:"
+
+#: .\advisor\templates\advisor\crop_list.html:38
+msgid "Details"
+msgstr "विवरण"
+
+#: .\advisor\templates\advisor\dashboard.html:4
+msgid "Dashboard - Crop Advisory System"
+msgstr "डैशबोर्ड - फसल सलाहकार प्रणाली"
+
+#: .\advisor\templates\advisor\dashboard.html:8
+#: .\advisor\templates\base.html:219 .\advisor\templates\base.html:260
+msgid "Dashboard"
+msgstr "डैशबोर्ड"
+
+#: .\advisor\templates\advisor\dashboard.html:15
+msgid "Total Farms"
+msgstr "कुल खेत"
+
+#: .\advisor\templates\advisor\dashboard.html:27
+#: .\advisor\templates\advisor\landing.html:157
+msgid "Locations"
+msgstr "स्थान"
+
+#: .\advisor\templates\advisor\dashboard.html:33
+msgid "Critical Issues"
+msgstr "गंभीर मुद्दे"
+
+#: .\advisor\templates\advisor\dashboard.html:43
+msgid "Quick Actions"
+msgstr "त्वरित कार्य"
+
+#: .\advisor\templates\advisor\dashboard.html:44
+msgid "Add Location"
+msgstr "स्थान जोड़ें"
+
+#: .\advisor\templates\advisor\dashboard.html:45
+msgid "Start Farming Plan"
+msgstr "खेती योजना शुरू करें"
+
+#: .\advisor\templates\advisor\dashboard.html:46
+msgid "View Advisories"
+msgstr "सलाह देखें"
+
+#: .\advisor\templates\advisor\dashboard.html:58
+msgid "Active Weather Alerts"
+msgstr ""
+
+#: .\advisor\templates\advisor\farming_plan_detail.html:3
+#: .\advisor\templates\advisor\farming_plan_detail.html:9
+#, fuzzy
+#| msgid "Start Farming Plan"
+msgid "Farming Plan"
+msgstr "खेती योजना शुरू करें"
+
+#: .\advisor\templates\advisor\farming_plan_detail.html:10
+#: .\advisor\templates\advisor\farming_plan_list.html:41
+msgid "Status"
+msgstr "स्थिति"
+
+#: .\advisor\templates\advisor\farming_plan_detail.html:19
+#, fuzzy
+#| msgid "Details"
+msgid "Plan Details"
+msgstr "विवरण"
+
+#: .\advisor\templates\advisor\farming_plan_detail.html:23
+#: .\advisor\templates\advisor\farming_plan_list.html:36
+#, fuzzy
+#| msgid "Crops"
+msgid "Crop"
+msgstr "फसलें"
+
+#: .\advisor\templates\advisor\farming_plan_detail.html:26
+msgid "Area"
+msgstr "क्षेत्र"
+
+#: .\advisor\templates\advisor\farming_plan_detail.html:27
+msgid "hectares"
+msgstr "हेक्टेयर"
+
+#: .\advisor\templates\advisor\farming_plan_detail.html:29
+#: .\advisor\templates\advisor\farming_plan_list.html:37
+#, fuzzy
+#| msgid "Locations"
+msgid "Location"
+msgstr "स्थान"
+
+#: .\advisor\templates\advisor\farming_plan_detail.html:32
+#, fuzzy
+#| msgid "Soil pH:"
+msgid "Soil Type"
+msgstr "मिट्टी pH:"
+
+#: .\advisor\templates\advisor\farming_plan_detail.html:35
+msgid "Soil Fertility"
+msgstr "मिट्टी की उर्वरता"
+
+#: .\advisor\templates\advisor\farming_plan_detail.html:38
+#: .\advisor\templates\advisor\farming_plan_list.html:39
+msgid "Planting Date"
+msgstr "बुआई तारीख"
+
+#: .\advisor\templates\advisor\farming_plan_detail.html:41
+#: .\advisor\templates\advisor\farming_plan_list.html:40
+msgid "Expected Harvest"
+msgstr "अपेक्षित कटाई"
+
+#: .\advisor\templates\advisor\farming_plan_detail.html:47
+msgid "Available"
+msgstr "उपलब्ध"
+
+#: .\advisor\templates\advisor\farming_plan_detail.html:49
+msgid "Not Available"
+msgstr "उपलब्ध नहीं"
+
+#: .\advisor\templates\advisor\farming_plan_detail.html:61
+#: .\advisor\templates\advisor\landing.html:119
+msgid "Yield Prediction"
+msgstr "उपज भविष्यवाणी"
+
+#: .\advisor\templates\advisor\farming_plan_detail.html:67
+msgid "Predicted Yield"
+msgstr "भविष्यवाणी उपज"
+
+#: .\advisor\templates\advisor\farming_plan_detail.html:69
+msgid "Confidence Score"
+msgstr "विश्वास स्कोर"
+
+#: .\advisor\templates\advisor\farming_plan_detail.html:70
+msgid "Last updated"
+msgstr "अंतिम अपडेट"
+
+#: .\advisor\templates\advisor\farming_plan_detail.html:72
+msgid "No prediction generated yet"
+msgstr "अभी तक कोई भविष्यवाणी नहीं बनाई गई"
+
+#: .\advisor\templates\advisor\farming_plan_detail.html:84
+#: .\advisor\templates\advisor\landing.html:165
+#: .\advisor\templates\base.html:220
+msgid "Advisories"
+msgstr "सलाह"
+
+#: .\advisor\templates\advisor\farming_plan_detail.html:103
+msgid "No advisories at the moment"
+msgstr "इस समय कोई सलाह नहीं"
+
+#: .\advisor\templates\advisor\farming_plan_detail.html:115
+msgid "Active Diseases/Pests"
+msgstr "सक्रिय रोग/कीट"
+
+#: .\advisor\templates\advisor\farming_plan_detail.html:120
+#, fuzzy
+#| msgid "Disease Detection"
+msgid "Disease Alert"
+msgstr "रोग का पता लगाना"
+
+#: .\advisor\templates\advisor\farming_plan_detail.html:135
+msgid "Treatment"
+msgstr "उपचार"
+
+#: .\advisor\templates\advisor\farming_plan_detail.html:136
+msgid "Prevention"
+msgstr "रोकथाम"
+
+#: .\advisor\templates\advisor\farming_plan_detail.html:141
+msgid "No active diseases detected"
+msgstr "कोई सक्रिय रोग नहीं पाए गए"
+
+#: .\advisor\templates\advisor\farming_plan_list.html:3
+#: .\advisor\templates\advisor\farming_plan_list.html:8
+#, fuzzy
+#| msgid "Start Farming Plan"
+msgid "Farming Plans"
+msgstr "कृषि योजनाएं"
+
+#: .\advisor\templates\advisor\farming_plan_list.html:9
+#, fuzzy
+#| msgid "Active Plans"
+msgid "New Plan"
+msgstr "नई योजना"
+
+#: .\advisor\templates\advisor\farming_plan_list.html:16
+#, fuzzy
+#| msgid "Active Plans"
+msgid "All Plans"
+msgstr "सभी योजनाएं"
+
+#: .\advisor\templates\advisor\farming_plan_list.html:19
+msgid "Planning"
+msgstr "योजना"
+
+#: .\advisor\templates\advisor\farming_plan_list.html:22
+#, fuzzy
+#| msgid "Active Plans"
+msgid "Active"
+msgstr "सक्रिय"
+
+#: .\advisor\templates\advisor\farming_plan_list.html:25
+msgid "Completed"
+msgstr "पूर्ण"
+
+#: .\advisor\templates\advisor\farming_plan_list.html:38
+msgid "Area (ha)"
+msgstr "क्षेत्र (हेक्टेयर)"
+
+#: .\advisor\templates\advisor\farming_plan_list.html:42
+#, fuzzy
+#| msgid "Locations"
+msgid "Actions"
+msgstr "क्रियाएं"
+
+#: .\advisor\templates\advisor\farming_plan_list.html:70
+msgid "No farming plans found"
+msgstr "कोई कृषि योजनाएं नहीं मिलीं"
+
+#: .\advisor\templates\advisor\farming_plan_list.html:84
+msgid "First"
+msgstr "पहला"
+
+#: .\advisor\templates\advisor\farming_plan_list.html:87
+msgid "Previous"
+msgstr "पिछला"
+
+#: .\advisor\templates\advisor\farming_plan_list.html:92
+msgid "Page"
+msgstr "पृष्ठ"
+
+#: .\advisor\templates\advisor\farming_plan_list.html:92
+msgid "of"
+msgstr "का"
+
+#: .\advisor\templates\advisor\farming_plan_list.html:97
+msgid "Next"
+msgstr "अगला"
+
+#: .\advisor\templates\advisor\farming_plan_list.html:100
+msgid "Last"
+msgstr "अंतिम"
+
+#: .\advisor\templates\advisor\landing.html:4
+#, fuzzy
+#| msgid "Crop Advisory System"
+msgid "AI-Based Crop Advisory System"
+msgstr "एआई-आधारित फसल सलाहकार प्रणाली"
+
+#: .\advisor\templates\advisor\landing.html:11
+#, fuzzy
+#| msgid "Crop Advisory & Yield Prediction System"
+msgid "AI-Based Crop Advisory & Yield Prediction System"
+msgstr "एआई-आधारित फसल सलाहकार और उपज भविष्यवाणी प्रणाली"
+
+#: .\advisor\templates\advisor\landing.html:12
+msgid "Intelligent farming solutions powered by machine learning"
+msgstr "मशीन लर्निंग द्वारा संचालित बुद्धिमान कृषि समाधान"
+
+#: .\advisor\templates\advisor\landing.html:14
+#, fuzzy
+#| msgid "Dashboard"
+msgid "Go to Dashboard"
+msgstr "डैशबोर्ड पर जाएं"
+
+#: .\advisor\templates\advisor\landing.html:17
+msgid "Explore Crops"
+msgstr "फसलें देखें"
+
+#: .\advisor\templates\advisor\landing.html:25
+msgid "How It Works"
+msgstr "यह कैसे काम करता है"
+
+#: .\advisor\templates\advisor\landing.html:28
+msgid "Your app analyzes:"
+msgstr "आपका ऐप विश्लेषण करता है:"
+
+#: .\advisor\templates\advisor\landing.html:30
+msgid "Soil nutrients (NPK levels, pH)"
+msgstr "मिट्टी पोषक तत्व (NPK स्तर, pH)"
+
+#: .\advisor\templates\advisor\landing.html:31
+msgid "Weather conditions"
+msgstr "मौसम की स्थिति"
+
+#: .\advisor\templates\advisor\landing.html:32
+msgid "Temperature & rainfall patterns"
+msgstr "तापमान और वर्षा पैटर्न"
+
+#: .\advisor\templates\advisor\landing.html:33
+msgid "Historical yield data"
+msgstr "ऐतिहासिक उपज डेटा"
+
+#: .\advisor\templates\advisor\landing.html:36
+msgid "Then it suggests:"
+msgstr "फिर यह सुझाव देता है:"
+
+#: .\advisor\templates\advisor\landing.html:38
+msgid "The most suitable crop for that land"
+msgstr "उस भूमि के लिए सबसे उपयुक्त फसल"
+
+#: .\advisor\templates\advisor\landing.html:39
+msgid "Season-wise recommendations"
+msgstr "मौसम-वार सिफारिशें"
+
+#: .\advisor\templates\advisor\landing.html:40
+msgid "Risk level of crop failure"
+msgstr "फसल विफलता का जोखिम स्तर"
+
+#: .\advisor\templates\advisor\landing.html:43
+msgid ""
+"This helps farmers choose the most profitable and suitable crop. The system "
+"gives:"
+msgstr "यह किसानों को सबसे लाभदायक और उपयुक्त फसल चुनने में मदद करता है। प्रणाली देती है:"
+
+#: .\advisor\templates\advisor\landing.html:45
+msgid "When to irrigate"
+msgstr "कब सिंचाई करें"
+
+#: .\advisor\templates\advisor\landing.html:46
+msgid "How much water to use"
+msgstr "कितना पानी इस्तेमाल करें"
+
+#: .\advisor\templates\advisor\landing.html:47
+msgid "Type & quantity of fertilizer"
+msgstr "उर्वरक का प्रकार और मात्रा"
+
+#: .\advisor\templates\advisor\landing.html:48
+msgid "Seasonal crop care guidance"
+msgstr "मौसमी फसल देखभाल मार्गदर्शन"
+
+#: .\advisor\templates\advisor\landing.html:51
+msgid "Reduces water wastage and input cost."
+msgstr "पानी की बर्बादी और इनपुट लागत को कम करता है।"
+
+#: .\advisor\templates\advisor\landing.html:60
+msgid "Advanced Features"
+msgstr ""
+
+#: .\advisor\templates\advisor\landing.html:67
+msgid "Weather Alert System"
+msgstr ""
+
+#: .\advisor\templates\advisor\landing.html:70
+msgid "The app can:"
+msgstr ""
+
+#: .\advisor\templates\advisor\landing.html:72
+msgid "Send rainfall alerts"
+msgstr ""
+
+#: .\advisor\templates\advisor\landing.html:73
+msgid "Extreme heat warnings"
+msgstr ""
+
+#: .\advisor\templates\advisor\landing.html:74
+msgid "Storm/cyclone notifications"
+msgstr ""
+
+#: .\advisor\templates\advisor\landing.html:75
+#, fuzzy
+#| msgid "Seasonal crop care guidance"
+msgid "Seasonal forecast updates"
+msgstr "मौसमी फसल देखभाल मार्गदर्शन"
+
+#: .\advisor\templates\advisor\landing.html:77
+msgid "Helps farmers take preventive actions."
+msgstr ""
+
+#: .\advisor\templates\advisor\landing.html:86
+msgid "Data-Driven Decision Dashboard"
+msgstr ""
+
+#: .\advisor\templates\advisor\landing.html:89
+msgid "The app provides:"
+msgstr ""
+
+#: .\advisor\templates\advisor\landing.html:91
+msgid "Visual graphs & charts"
+msgstr ""
+
+#: .\advisor\templates\advisor\landing.html:92
+msgid "Historical performance tracking"
+msgstr ""
+
+#: .\advisor\templates\advisor\landing.html:93
+msgid "Profitability analysis"
+msgstr ""
+
+#: .\advisor\templates\advisor\landing.html:94
+msgid "Comparative crop performance"
+msgstr ""
+
+#: .\advisor\templates\advisor\landing.html:96
+msgid "Makes farming data-driven instead of guesswork-based."
+msgstr ""
+
+#: .\advisor\templates\advisor\landing.html:110
+msgid "AI-Powered Analysis"
+msgstr "एआई-संचालित विश्लेषण"
+
+#: .\advisor\templates\advisor\landing.html:111
+msgid ""
+"Machine learning algorithms analyze soil, weather, and historical data to "
+"provide accurate recommendations."
+msgstr ""
+"मशीन लर्निंग एल्गोरिदम मिट्टी, मौसम और ऐतिहासिक डेटा का विश्लेषण करते हैं ताकि सटीक "
+"सिफारिशें प्रदान की जा सकें।"
+
+#: .\advisor\templates\advisor\landing.html:120
+msgid ""
+"Predict crop yields based on environmental factors and farming practices."
+msgstr "पर्यावरणीय कारकों और कृषि प्रथाओं के आधार पर फसल उपज की भविष्यवाणी करें।"
+
+#: .\advisor\templates\advisor\landing.html:128
+msgid "Disease Detection"
+msgstr "रोग का पता लगाना"
+
+#: .\advisor\templates\advisor\landing.html:129
+msgid "Early warning system for crop diseases and pest management."
+msgstr "फसल रोगों और कीट प्रबंधन के लिए प्रारंभिक चेतावनी प्रणाली।"
+
+#: .\advisor\templates\advisor\landing.html:141
+msgid "Supported Crops"
+msgstr "समर्थित फसलें"
+
+#: .\advisor\templates\base.html:7
+msgid "Crop Advisory & Yield Prediction System"
+msgstr "फसल सलाहकार और उपज भविष्यवाणी प्रणाली"
+
+#: .\advisor\templates\base.html:218
+msgid "Home"
+msgstr "घर"
+
+#: .\advisor\templates\base.html:221
+msgid "Reports"
+msgstr "रिपोर्ट"
+
+#: .\advisor\templates\base.html:222
+msgid "Admin"
+msgstr "व्यवस्थापक"
+
+#: .\advisor\templates\base.html:226
+msgid "Language"
+msgstr "भाषा"
+
+#: .\advisor\templates\base.html:246
+msgid "Dark Mode"
+msgstr "डार्क मोड"

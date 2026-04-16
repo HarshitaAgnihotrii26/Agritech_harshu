@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+
+{% block title %}Reports - Crop Advisory System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4"><i class="fas fa-chart-bar"></i> Reports & Analytics</h1>
+
+    <!-- Key Metrics -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card stat-card">
+                <div class="stat-number">{{ total_plans }}</div>
+                <div class="stat-label">Total Farms</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stat-card">
+                <div class="stat-number">{{ active_plans }}</div>
+                <div class="stat-label">Active Plans</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stat-card">
+                <div class="stat-number">{{ completed_plans }}</div>
+                <div class="stat-label">Completed</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stat-card">
+                <div class="stat-number">{{ critical_issues }}</div>
+                <div class="stat-label">Critical Issues</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Crop-wise Analysis -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-list"></i> Crop Distribution</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Crop</th>
+                                <th class="text-end">Count</th>
+                                <th class="text-end">Avg Yield</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for crop in crops %}
+                            <tr>
+                                <td>{{ crop.get_name_display }}</td>
+                                <td class="text-end">
+                                    <span class="badge bg-info">
+                                        {{ crop.farming_plans.count }}
+                                    </span>
+                                </td>
+                                <td class="text-end">
+                                    {% with avg=crop.farming_plans.all|length %}
+                                        {{ avg|default:"N/A" }}
+                                    {% endwith %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Yield Prediction Summary -->
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-chart-line"></i> Yield Performance</h5>
+                </div>
+                <div class="card-body">
+                    <dl>
+                        <dt>Average Predicted Yield</dt>
+                        <dd class="display-6">
+                            {% if avg_yield %}
+                                {{ avg_yield|floatformat:2 }} q/ha
+                            {% else %}
+                                N/A
+                            {% endif %}
+                        </dd>
+                    </dl>
+                    <p class="text-muted small">
+                        <i class="fas fa-info-circle"></i> Based on current farming plans
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Summary -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card bg-light">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-clipboard"></i> Summary</h5>
+                    <ul>
+                        <li>Total farming operations: <strong>{{ total_plans }}</strong></li>
+                        <li>Currently active plans: <strong>{{ active_plans }}</strong></li>
+                        <li>Completed harvest records: <strong>{{ completed_plans }}</strong></li>
+                        <li>Critical advisories pending: <strong>{{ critical_issues }}</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

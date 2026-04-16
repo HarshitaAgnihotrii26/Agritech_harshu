@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Crops - Crop Advisory System" %}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4"><i class="fas fa-leaf"></i> {% trans "Crops" %}</h1>
+
+    <div class="row">
+        {% for crop in crops %}
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card h-100">
+                <div class="card-header">
+                    <h5>{{ crop.get_name_display }}</h5>
+                </div>
+                <div class="card-body">
+                    <dl class="row small">
+                        <dt class="col-sm-6">{% trans "Temp Range:" %}</dt>
+                        <dd class="col-sm-6">{{ crop.ideal_temp_min }}-{{ crop.ideal_temp_max }}°C</dd>
+
+                        <dt class="col-sm-6">{% trans "Humidity:" %}</dt>
+                        <dd class="col-sm-6">{{ crop.ideal_humidity_min }}-{{ crop.ideal_humidity_max }}%</dd>
+
+                        <dt class="col-sm-6">{% trans "Rainfall:" %}</dt>
+                        <dd class="col-sm-6">{{ crop.min_rainfall }}-{{ crop.max_rainfall }} mm</dd>
+
+                        <dt class="col-sm-6">{% trans "Growing Period:" %}</dt>
+                        <dd class="col-sm-6">{{ crop.growing_period }} {% trans "days" %}</dd>
+
+                        <dt class="col-sm-6">{% trans "Soil pH:" %}</dt>
+                        <dd class="col-sm-6">{{ crop.soil_ph_min }}-{{ crop.soil_ph_max }}</dd>
+                    </dl>
+                    <p class="text-muted small mt-2">{{ crop.description }}</p>
+                </div>
+                <div class="card-footer">
+                    <a href="{% url 'crop-detail' crop.pk %}" class="btn btn-sm btn-primary w-100">
+                        <i class="fas fa-info-circle"></i> {% trans "Details" %}
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

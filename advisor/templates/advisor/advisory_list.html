@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Advisories - Crop Advisory System" %}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4"><i class="fas fa-lightbulb"></i> {% trans "Crop Advisories" %}</h1>
+
+    <!-- Filters -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <strong>{% trans "Filter by Type:" %}</strong><br>
+                    <a href="{% url 'advisory-list' %}" class="btn btn-sm btn-outline-primary mb-2">{% trans "All" %}</a>
+                    <a href="?type=irrigation" class="btn btn-sm btn-outline-primary mb-2">{% trans "Irrigation" %}</a>
+                    <a href="?type=fertilizer" class="btn btn-sm btn-outline-primary mb-2">{% trans "Fertilizer" %}</a>
+                    <a href="?type=disease" class="btn btn-sm btn-outline-primary mb-2">{% trans "Disease" %}</a>
+                </div>
+                <div class="col-md-6">
+                    <strong>{% trans "Filter by Priority:" %}</strong><br>
+                    <a href="{% url 'advisory-list' %}" class="btn btn-sm btn-outline-primary mb-2">{% trans "All" %}</a>
+                    <a href="?priority=urgent" class="btn btn-sm btn-danger mb-2">{% trans "Urgent" %}</a>
+                    <a href="?priority=high" class="btn btn-sm btn-warning mb-2">{% trans "High" %}</a>
+                    <a href="?priority=medium" class="btn btn-sm btn-info mb-2">{% trans "Medium" %}</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Advisories List -->
+    {% for advisory in advisories %}
+    <div class="card mb-3">
+        <div class="card-header">
+            <div class="row">
+                <div class="col-md-9">
+                    <h5 class="mb-0">{{ advisory.title }}</h5>
+                    <small class="text-muted">{{ advisory.farming_plan.crop.get_name_display }} - {{ advisory.farming_plan.location }}</small>
+                </div>
+                <div class="col-md-3 text-end">
+                    <span class="badge badge-{{ advisory.priority }} me-2">{{ advisory.get_priority_display }}</span>
+                    <span class="badge bg-secondary">{{ advisory.get_advisory_type_display }}</span>
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+            <p><strong>Situation:</strong> {{ advisory.description }}</p>
+            <p><strong>Recommendation:</strong> {{ advisory.recommendation }}</p>
+            {% if advisory.action_required %}
+            <div class="alert alert-warning mb-0">
+                <i class="fas fa-exclamation-triangle"></i> <strong>Action Required!</strong>
+            </div>
+            {% endif %}
+        </div>
+        <div class="card-footer text-muted">
+            <small>Created: {{ advisory.created_at|date:"M d, Y H:i" }}</small>
+        </div>
+    </div>
+    {% empty %}
+    <div class="alert alert-info">
+        <i class="fas fa-info-circle"></i> No advisories found
+    </div>
+    {% endfor %}
+
+    <!-- Pagination -->
+    {% if is_paginated %}
+    <nav aria-label="Page navigation" class="mt-4">
+        <ul class="pagination justify-content-center">
+            {% if page_obj.has_previous %}
+            <li class="page-item"><a class="page-link" href="?page=1">First</a></li>
+            <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a></li>
+            {% endif %}
+            <li class="page-item active"><span class="page-link">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span></li>
+            {% if page_obj.has_next %}
+            <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a></li>
+            <li class="page-item"><a class="page-link" href="?page={{ page_obj.paginator.num_pages }}">Last</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+</div>
+{% endblock %}

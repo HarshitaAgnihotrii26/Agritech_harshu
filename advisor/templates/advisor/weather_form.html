@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block title %}Record Weather - Crop Advisory System{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 600px;">
+    <h1 class="mb-4"><i class="fas fa-cloud"></i> Record Weather Data</h1>
+    <p class="text-muted mb-4">Location: <strong>{{ location.location_name }}</strong></p>
+
+    <div class="card">
+        <div class="card-body">
+            <form method="post">
+                {% csrf_token %}
+                
+                <div class="mb-3">
+                    <label for="{{ form.temperature.id_for_label }}" class="form-label">Temperature (°C):</label>
+                    {{ form.temperature }}
+                    {% if form.temperature.errors %}
+                        <div class="invalid-feedback d-block">{{ form.temperature.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="mb-3">
+                    <label for="{{ form.humidity.id_for_label }}" class="form-label">Humidity (%):</label>
+                    {{ form.humidity }}
+                    {% if form.humidity.errors %}
+                        <div class="invalid-feedback d-block">{{ form.humidity.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="mb-3">
+                    <label for="{{ form.rainfall.id_for_label }}" class="form-label">Rainfall (mm):</label>
+                    {{ form.rainfall }}
+                    {% if form.rainfall.errors %}
+                        <div class="invalid-feedback d-block">{{ form.rainfall.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="mb-3">
+                    <label for="{{ form.wind_speed.id_for_label }}" class="form-label">Wind Speed (km/h):</label>
+                    {{ form.wind_speed }}
+                    {% if form.wind_speed.errors %}
+                        <div class="invalid-feedback d-block">{{ form.wind_speed.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="mb-3">
+                    <label for="{{ form.soil_moisture.id_for_label }}" class="form-label">Soil Moisture (%):</label>
+                    {{ form.soil_moisture }}
+                    {% if form.soil_moisture.errors %}
+                        <div class="invalid-feedback d-block">{{ form.soil_moisture.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="mb-3">
+                    <label for="{{ form.soil_ph.id_for_label }}" class="form-label">Soil pH:</label>
+                    {{ form.soil_ph }}
+                    {% if form.soil_ph.errors %}
+                        <div class="invalid-feedback d-block">{{ form.soil_ph.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="fas fa-save"></i> Record Weather
+                    </button>
+                    <a href="{% url 'location-detail' location.pk %}" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="alert alert-info mt-4">
+        <strong><i class="fas fa-info-circle"></i> Info:</strong> 
+        Enter current weather conditions. This data will be analyzed to provide crop advisories.
+    </div>
+</div>
+{% endblock %}

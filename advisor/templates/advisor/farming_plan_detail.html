@@ -1,0 +1,148 @@
+{% extends 'base.html' %}
+
+{% block title %}{% blocktrans with crop_name=plan.crop.get_name_display %}{{ crop_name }} - Farming Plan{% endblocktrans %}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1><i class="fas fa-tractor"></i> {% blocktrans with crop_name=plan.crop.get_name_display %}{{ crop_name }} Farming Plan{% endblocktrans %}</h1>
+            <p class="text-muted">{{ plan.location }} | {% trans "Status" %}: <span class="badge bg-info">{{ plan.get_status_display }}</span></p>
+        </div>
+    </div>
+
+    <!-- Plan Details -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5>{% trans "Plan Details" %}</h5>
+                </div>
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-sm-5">{% trans "Crop" %}:</dt>
+                        <dd class="col-sm-7">{{ plan.crop.get_name_display }}</dd>
+
+                        <dt class="col-sm-5">{% trans "Area" %}:</dt>
+                        <dd class="col-sm-7">{{ plan.area_in_hectares }} {% trans "hectares" %}</dd>
+
+                        <dt class="col-sm-5">{% trans "Location" %}:</dt>
+                        <dd class="col-sm-7">{{ plan.location }}</dd>
+
+                        <dt class="col-sm-5">{% trans "Soil Type" %}:</dt>
+                        <dd class="col-sm-7">{{ plan.soil_type }}</dd>
+
+                        <dt class="col-sm-5">{% trans "Soil Fertility" %}:</dt>
+                        <dd class="col-sm-7"><span class="badge bg-success">{{ plan.get_soil_fertility_display }}</span></dd>
+
+                        <dt class="col-sm-5">{% trans "Planting Date" %}:</dt>
+                        <dd class="col-sm-7">{{ plan.planting_date|date:"M d, Y" }}</dd>
+
+                        <dt class="col-sm-5">{% trans "Expected Harvest" %}:</dt>
+                        <dd class="col-sm-7">{{ plan.expected_harvest_date|date:"M d, Y" }}</dd>
+
+                        <dt class="col-sm-5">{% trans "Irrigation" %}:</dt>
+                        <dd class="col-sm-7">
+                            {% if plan.irrigation_available %}
+                                <span class="badge bg-success">{% trans "Available" %}</span>
+                            {% else %}
+                                <span class="badge bg-danger">{% trans "Not Available" %}</span>
+                            {% endif %}
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+
+        <!-- Yield Prediction -->
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-chart-line"></i> {% trans "Yield Prediction" %}</h5>
+                </div>
+                <div class="card-body">
+                    {% if yield_prediction %}
+                        <div class="alert alert-success">
+                            <h4 class="alert-heading">{{ yield_prediction.predicted_yield|floatformat:2 }} q/ha</h4>
+                            <p>{% trans "Predicted Yield" %}</p>
+                        </div>
+                        <p><strong>{% trans "Confidence Score" %}:</strong> {{ yield_prediction.confidence_score|floatformat:2 }}%</p>
+                        <p class="text-muted small">{% trans "Last updated" %}: {{ yield_prediction.predicted_at|date:"M d, Y H:i" }}</p>
+                    {% else %}
+                        <p class="text-muted">{% trans "No prediction generated yet" %}</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Advisories -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-lightbulb"></i> {% trans "Advisories" %} ({{ advisories.count }})</h5>
+                </div>
+                <div class="card-body">
+                    {% if advisories %}
+                        <div class="list-group">
+                            {% for advisory in advisories %}
+                            <a href="#" class="list-group-item list-group-item-action">
+                                <div class="d-flex w-100 justify-content-between">
+                                    <h6 class="mb-1">{{ advisory.title }}</h6>
+                                    <span class="badge badge-{{ advisory.priority }}">
+                                        {{ advisory.get_priority_display }}
+                                    </span>
+                                </div>
+                                <p class="mb-1">{{ advisory.description|truncatewords:20 }}</p>
+                                <small class="text-muted">{{ advisory.get_advisory_type_display }}</small>
+                            </a>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="text-muted">{% trans "No advisories at the moment" %}</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Disease Alerts -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-virus"></i> {% trans "Active Diseases/Pests" %} ({{ disease_detections.count }})</h5>
+                </div>
+                <div class="card-body">
+                    {% if disease_detections %}
+                        <div class="alert alert-warning">
+                            <strong><i class="fas fa-exclamation-triangle"></i> {% trans "Disease Alert" %}!</strong>
+                        </div>
+                        {% for disease in disease_detections %}
+                        <div class="card mb-2">
+                            <div class="card-body">
+                                <h6>{{ disease.disease_name }} 
+                                    <span class="badge" style="background-color: 
+                                        {% if disease.severity == 'critical' %}#dc3545
+                                        {% elif disease.severity == 'high' %}#ff9800
+                                        {% elif disease.severity == 'medium' %}#ffc107
+                                        {% else %}#28a745
+                                        {% endif %}">
+                                        {{ disease.get_severity_display }}
+                                    </span>
+                                </h6>
+                                <p class="mb-2"><strong>{% trans "Treatment" %}:</strong> {{ disease.treatment }}</p>
+                                <p><strong>{% trans "Prevention" %}:</strong> {{ disease.prevention }}</p>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <p class="text-success"><i class="fas fa-check-circle"></i> {% trans "No active diseases detected" %}</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

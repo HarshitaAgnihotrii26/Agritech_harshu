@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Dashboard - Crop Advisory System" %}{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <h1 class="mb-4"><i class="fas fa-dashboard"></i> {% trans "Dashboard" %}</h1>
+
+    <!-- Statistics Row -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card stat-card">
+                <div class="stat-number">{{ total_plans }}</div>
+                <div class="stat-label"><i class="fas fa-tractor"></i> {% trans "Total Farms" %}</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stat-card">
+                <div class="stat-number">{{ active_plans }}</div>
+                <div class="stat-label"><i class="fas fa-leaf"></i> {% trans "Active Plans" %}</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stat-card">
+                <div class="stat-number">{{ total_locations }}</div>
+                <div class="stat-label"><i class="fas fa-map-marker-alt"></i> {% trans "Locations" %}</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stat-card">
+                <div class="stat-number">{{ critical_advisories }}</div>
+                <div class="stat-label"><i class="fas fa-exclamation"></i> {% trans "Critical Issues" %}</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">{% trans "Quick Actions" %}</h5>
+                    <a href="/locations/add/" class="btn btn-primary me-2"><i class="fas fa-plus"></i> {% trans "Add Location" %}</a>
+                    <a href="/farms/add/" class="btn btn-primary me-2"><i class="fas fa-plus"></i> {% trans "Start Farming Plan" %}</a>
+                    <a href="/advisories/" class="btn btn-warning"><i class="fas fa-bell"></i> {% trans "View Advisories" %}</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Weather Alerts -->
+    {% if weather_alerts %}
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-cloud-sun text-warning"></i> {% trans "Active Weather Alerts" %}</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        {% for alert in weather_alerts %}
+                        <div class="col-md-6 mb-3">
+                            <div class="alert alert-{% if alert.priority == 'critical' %}danger{% elif alert.priority == 'high' %}warning{% else %}info{% endif %}">
+                                <h6><i class="fas fa-{% if alert.alert_type == 'rainfall' %}cloud-rain{% elif alert.alert_type == 'heat' %}sun{% elif alert.alert_type == 'storm' %}wind{% else %}calendar{% endif %}"></i> {{ alert.get_alert_type_display }}</h6>
+                                <strong>{{ alert.title }}</strong><br>
+                                <small class="text-muted">{{ alert.location.location_name }}</small><br>
+                                <span class="badge bg-{% if alert.priority == 'critical' %}danger{% elif alert.priority == 'high' %}warning{% else %}secondary{% endif %}">{{ alert.get_priority_display }}</span>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Welcome Section -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 bg-light">
+                <div class="card-body">
+                    <h4 class="card-title"><i class="fas fa-info-circle"></i> Welcome to Crop Advisory System</h4>
+                    <p class="card-text">
+                        This AI-powered system provides crop advisory recommendations and yield predictions based on:
+                    </p>
+                    <ul>
+                        <li><strong>Weather Data:</strong> Real-time temperature, humidity, and rainfall monitoring</li>
+                        <li><strong>Soil Analysis:</strong> Soil type, fertility, and pH assessment</li>
+                        <li><strong>Crop Requirements:</strong> Optimal conditions for each crop type</li>
+                        <li><strong>Disease Detection:</strong> Early warning for pests and diseases</li>
+                        <li><strong>Yield Prediction:</strong> ML-based yield forecasting</li>
+                    </ul>
+                    <p class="card-text text-muted">
+                        Get started by adding a location and creating your first farming plan!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
